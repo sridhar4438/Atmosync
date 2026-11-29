@@ -1,0 +1,1 @@
+SECRET_KEY = "atmosync-internship-project-2026-change-this-to-any-long-random-text"
