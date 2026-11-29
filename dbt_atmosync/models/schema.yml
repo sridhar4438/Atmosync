@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_sensor_readings
+    columns:
+      - name: container_id
+        tests:
+          - not_null
+      - name: reading_time
+        tests:
+          - not_null
+      - name: temperature_c
+        tests:
+          - not_null
+
+  - name: stg_containers
+    columns:
+      - name: container_id
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_markets
+    columns:
+      - name: market_name
+        tests:
+          - not_null
+          - unique
