@@ -1,3 +1,4 @@
+{{ config(cluster_by=['container_id', 'reading_time']) }}
 with readings as (
     select * from {{ ref('readings_enriched') }}
 ),
