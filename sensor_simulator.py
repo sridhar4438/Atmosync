@@ -40,7 +40,7 @@ for i in range(1, 11):
     for n in range(10):
         # temperature: drifting containers heat up, others stay stable
         if cid in drifting_ids:
-            temp += random.uniform(0.5, 1.0)
+            temp += random.uniform(1.0, 2.0)
         else:
             temp += random.uniform(-0.3, 0.3)
 
