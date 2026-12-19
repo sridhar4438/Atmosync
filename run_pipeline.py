@@ -31,17 +31,23 @@ def run_dbt(command):
     return result.returncode == 0
 
 
+def run_alert():
+    result = subprocess.run(
+        [sys.executable, os.path.join(ROOT, "alert_arbitrage.py")],
+        capture_output=True,
+        text=True,
+    )
+    output = (result.stdout + result.stderr).strip().replace("\n", " | ")
+    log("alert: " + output)
+
+
 def run_once():
     if "DBT_PASSWORD" not in os.environ:
         log("DBT_PASSWORD is not set. Stopping.")
         return
-        if run_dbt("run"):
+    if run_dbt("run"):
         run_dbt("test")
-        result = subprocess.run(
-            [sys.executable, os.path.join(ROOT, "alert_arbitrage.py")],
-            capture_output=True, text=True,
-        )
-        log("alert: " + result.stdout.strip().replace("\n", " | "))
+        run_alert()
 
 
 if __name__ == "__main__":
