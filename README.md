@@ -21,4 +21,6 @@ Credentials are read from environment variables (`SNOWFLAKE_ACCOUNT`, `SNOWFLAKE
 
 ## Status
 - Week 1: ingestion and Superset setup complete
-- Week 2: dbt models and first dashboards (in progress)
+- Week 2: dbt models and first dashboards complete
+- Week 3: spoilage and arbitrage models complete (`spoilage_by_reading`, `container_arbitrage`), with configurable assumptions
+- Week 4: pipeline automation (`run_pipeline.py`), email/Slack alerting (`alert_arbitrage.py`) and Snowflake clustering complete; final documentation and presentation prepared
